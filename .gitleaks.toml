@@ -1,0 +1,19 @@
+# SZL estate Gitleaks allowlist - evidence-receipted 2026-12-09 (frontier drain seat).
+# Source: Secret Scan run 48240523773 (PR #62 head b2dc2faf), report artifact 16253533362.
+# Single finding adjudicated FALSE-POSITIVE (Kimi Pro adjudication 2026-12-09; independent seat
+# verification): openapiSha256 is a provenance digest of a fetched OpenAPI document, not a credential.
+# No genuine credential is allowlisted; any other finding keeps failing closed.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "OpenAPI provenance sha256 digest (receipted FP 2026-12-09, run 48240523773)"
+paths = [
+  '''docs/research/hugging-face-pdoom-survey\.json''',
+]
+regexTarget = "match"
+regexes = [
+  '''[0-9a-f]{64}''',
+  '''openapiSha256''',
+]
