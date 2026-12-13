@@ -42,6 +42,10 @@ administrator-approved CMDB/SIEM endpoints. Every binding remains `DISABLED` or
 `AUTH_REQUIRED` until a tenant supplies an approved credential and a bounded
 observation succeeds; no adapter is silently called live.
 
+## Scope and data boundary
+
+The repository is defensive-only and does not authorize operation against systems outside an approved defensive scope. Local verification is local evidence only; it does not certify a container, deployment, external connector, production runtime, or independent witness. Clinical scope and data acceptance are UNKNOWN. The excerpt does not state that the repository is not for clinical use, that no PHI is accepted, that no patient data are accepted, or that handling is synthetic-only.
+
 ## Local verification
 
 Python 3.11 or newer is required.
@@ -259,6 +263,16 @@ remains false until the entire required chain is observed.
 Report vulnerabilities through GitHub private vulnerability reporting. See
 [SECURITY.md](SECURITY.md). Do not open a public issue containing a credential,
 exploit procedure, customer data, or unpatched vulnerability detail.
+
+## What this is NOT
+
+- It is not an exploit payload, remote administration tool, arbitrary command runner, or authorization to operate outside an approved defensive scope.
+- The original HTTP service is read-only. It exposes only liveness, readiness, build identity, and lane status, with no ingestion, approval, execution, or other mutation endpoint.
+- `FakeTicketConnector` is the only executable response effector.
+- The tenant integration fabric performs only explicit bounded observations and reports credential readiness without egress. Its separate status-only HTTP service never calls a provider.
+- Every provider binding remains `DISABLED` or `AUTH_REQUIRED` until a tenant supplies an approved credential and a bounded observation succeeds. No adapter is silently called live.
+- Local mode is the fail-closed default. It accepts only a numeric loopback bind address and only loopback or `localhost` Host headers.
+- Cluster-readonly mode is a status surface, not an authentication system. It must be selected explicitly, binds only to `0.0.0.0` or `::`, and requires at least one exact trusted Host name. Wildcards, URLs, suffix matches, and implicit DNS trust are rejected.
 
 ## License
 
