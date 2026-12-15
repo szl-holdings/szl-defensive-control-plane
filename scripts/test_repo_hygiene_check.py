@@ -86,7 +86,7 @@ class Fixture(unittest.TestCase):
         try:
             os.rmdir(SCRATCH)
         except OSError:
-            pass
+            pass  # SCRATCH is shared by other tests or already gone; nothing to clean
 
     def write(self, rel, text):
         p = os.path.join(self.root, *rel.split("/"))
